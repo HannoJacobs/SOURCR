@@ -100,7 +100,7 @@ final class StatusPanelController: NSObject, NSWindowDelegate {
                 accessibilityDescription: "SOURCR"
             )
             button.image?.isTemplate = true
-            button.toolTip = "SOURCR — Source Control (read-only)"
+            button.setAccessibilityLabel("SOURCR")
             button.target = self
             button.action = #selector(statusItemClicked(_:))
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])

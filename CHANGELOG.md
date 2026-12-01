@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.45
+
+- Remove the SOURCR tooltip from the macOS menu bar icon. The app label could remain on the desktop after the panel was closed and require another open-and-close cycle to clear it.
+- The old label was registered directly on the AppKit status button. The button now opens the panel without registering hover text that macOS could leave on screen after the pointer moves away.
+- Assign the icon the explicit accessibility label SOURCR. Screen readers and accessibility tools can continue to identify the menu bar control while the app is closed or in the background.
+- The existing menu bar icon continues to open the repository panel on a click. The button’s target, action and mouse events stay with the existing status panel controller.
+- Full branch names can still appear when hovering over shortened names inside an open panel. That help belongs to the branch row and is independent of the old app label on the global menu bar.
+- The panel still supports anchoring, pinning, and floating. This fix adds no special open or close sequence and makes no changes to the pointer tracking used inside the panel.
+- This release changes only how the status button identifies itself. Existing repository viewing, PR review and the read-only local state endpoint remain available through their usual controls.
+- Both bundle version fields advance to 1.45. Delivery uses the existing local tests, signed DMG packaging and installation scripts, and the installed copy reports its build from /Applications/SOURCR.app.
+
 ## 1.44
 
 - Add a rich HTML report at `/state.html`. Open the URL directly in a browser or pass the response body to a client that can render an inline HTML preview.
